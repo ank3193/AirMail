@@ -1,0 +1,11 @@
+# Build output
+bin/
+obj/
+AppPackages/
+BundleArtifacts/
+*.user
+.vs/
+TestResults/
+
+# Local OAuth client settings (never commit)
+oauth-clients.json
