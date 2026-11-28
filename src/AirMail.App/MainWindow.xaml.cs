@@ -38,7 +38,7 @@ public sealed partial class MainWindow : Window
 
     public MainViewModel ViewModel { get; }
 
-    public static Visibility NotVisible(bool value) => value ? Visibility.Collapsed : Visibility.Visible;
+    public Visibility NotVisible(bool value) => value ? Visibility.Collapsed : Visibility.Visible;
 
     private async void OnActivated(object sender, WindowActivatedEventArgs args)
     {
