@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/AirMail.App/AirMail.App.csproj" />
+    <Project Path="src/AirMail.Core/AirMail.Core.csproj" />
+    <Project Path="src/AirMail.Providers.Gmail/AirMail.Providers.Gmail.csproj" />
+    <Project Path="src/AirMail.Providers.Microsoft/AirMail.Providers.Microsoft.csproj" />
+    <Project Path="src/AirMail.Storage/AirMail.Storage.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/AirMail.Core.Tests/AirMail.Core.Tests.csproj" />
+    <Project Path="tests/AirMail.Providers.Tests/AirMail.Providers.Tests.csproj" />
+    <Project Path="tests/AirMail.Storage.Tests/AirMail.Storage.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Test core, storage and adapters
+        run: dotnet test tests/AirMail.Core.Tests && dotnet test tests/AirMail.Storage.Tests && dotnet test tests/AirMail.Providers.Tests
+
+      - name: Build the Windows app (x64)
+        run: dotnet build src/AirMail.App/AirMail.App.csproj -c Release -p:Platform=x64
+
+      - name: Build the Windows app (ARM64)
+        run: dotnet build src/AirMail.App/AirMail.App.csproj -c Release -p:Platform=ARM64

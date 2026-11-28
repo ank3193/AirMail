@@ -1,0 +1,46 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <!-- Windows 11 and later only. -->
+    <TargetFramework>net10.0-windows10.0.22621.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.22000.0</TargetPlatformMinVersion>
+    <SupportedOSPlatformVersion>10.0.22000.0</SupportedOSPlatformVersion>
+    <RootNamespace>AirMail.App</RootNamespace>
+    <AssemblyName>AirMail</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Platforms>x64;ARM64</Platforms>
+    <RuntimeIdentifiers>win-x64;win-arm64</RuntimeIdentifiers>
+    <UseWinUI>true</UseWinUI>
+    <!-- Unpackaged for now; MSIX packaging comes with the first release build. -->
+    <WindowsPackageType>None</WindowsPackageType>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <EnableMsixTooling>true</EnableMsixTooling>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Platform)' == 'x64' Or '$(Platform)' == 'AnyCPU'">
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Platform)' == 'ARM64'">
+    <RuntimeIdentifier>win-arm64</RuntimeIdentifier>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.WindowsAppSDK" />
+    <PackageReference Include="Microsoft.Windows.SDK.BuildTools" />
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+    <PackageReference Include="Microsoft.Identity.Client.Broker" />
+    <PackageReference Include="System.Security.Cryptography.ProtectedData" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\AirMail.Core\AirMail.Core.csproj" />
+    <ProjectReference Include="..\AirMail.Storage\AirMail.Storage.csproj" />
+    <ProjectReference Include="..\AirMail.Providers.Gmail\AirMail.Providers.Gmail.csproj" />
+    <ProjectReference Include="..\AirMail.Providers.Microsoft\AirMail.Providers.Microsoft.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\..\oauth-clients.example.json" Link="oauth-clients.example.json" />
+    <None Include="..\..\oauth-clients.json" Link="oauth-clients.json" Condition="Exists('..\..\oauth-clients.json')" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

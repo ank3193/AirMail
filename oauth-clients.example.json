@@ -1,0 +1,9 @@
+{
+  "microsoft": {
+    "clientId": "00000000-0000-0000-0000-000000000000"
+  },
+  "google": {
+    "clientId": "1234567890-abc.apps.googleusercontent.com",
+    "clientSecret": "GOCSPX-replace-me"
+  }
+}
